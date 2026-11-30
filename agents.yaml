@@ -1,0 +1,28 @@
+# My Skills 全局注册表（自定义索引，非客户端安装配置）
+schema_version: 1
+
+registry:
+  name: my-skills
+  next_skill_id: "0002"
+
+domains:
+  - id: product-development
+    name: 产品研发
+  - id: video-production
+    name: 视频制作
+  - id: image-creation
+    name: 图片创作
+  - id: child-education
+    name: 子女教育
+
+skills:
+  - id: "0001"
+    name: 专项问题文档编写
+    domain: product-development
+    path: skills/product-development/0001-special-issue-document/SKILL.md
+    status: active
+    tags:
+      - 文档编写
+      - 问题分析
+      - 产品研发
+      - 可视化
