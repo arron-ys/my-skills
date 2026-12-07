@@ -4,15 +4,15 @@ description: 企业因公出差、差旅申请、差旅费用报销、餐补核�
 metadata:
   id: "work-0001"
   title: 企业差旅报销
-  version: "1.0.1"
+  version: "1.1.0"
 ---
 
 # 企业差旅报销
 
 ## 1. 触发和资料加载
-1. 读取 [公司识别](references/company-routing.md)，核对实际报销主体。公司简称含“中安”（中安智擎或中安睿智）均可触发本技能，但不是同一法人或制度自动通用。上下文已明确不重复问。
-2. 强制加载对应正式制度原件、[中安规则参考](references/zhong-an/reimbursement-rules.md)、[公司配置](references/zhong-an/company-profile.md)、[已确认及待确认事项](references/zhong-an/confirmed-rules.md)；填写表单还需 [飞书指南](references/zhong-an/feishu-form-guide.md) 和 [空白模板](assets/reimbursement-form-template.md)及[打印布局](assets/reimbursement-form-template.html)。非中安公司加载相应制度与表单，不套用中安标准。
-3. 本仓库的中安规则为用户授权的模拟资料结构化参考；现实报销必须核对原件及适用性。原件不可读取时说明，允许完成凭证核算及草稿，但不得认定合规；模拟测试可按模拟规则执行并标记。不得将项目预算、其他公司规定或历史经验当正式政策。
+1. 读取 [公司识别](references/company-routing.md)，核对实际报销主体。公司简称含“中安”（中安智擎或中安睿智）均可触发本技能，但不是同一法人或制度自动通用。上下文已明确不重复问。中安智擎场景复用已确认的长期业务默认配置（L11、深圳、飞书、V1.0），除非出现变更或冲突；不把另一法人直接套用同一政策。
+2. 先读取 [制度来源清单](references/zhong-an/source-manifest.md) 获取原件位置及校验信息，强制加载适用制度原件、[中安规则参考](references/zhong-an/reimbursement-rules.md)、[公司配置](references/zhong-an/company-profile.md)、[已确认及待确认事项](references/zhong-an/confirmed-rules.md)；填写表单还需 [飞书指南](references/zhong-an/feishu-form-guide.md) 和 [空白模板](assets/reimbursement-form-template.md)及[打印布局](assets/reimbursement-form-template.html)。非中安公司加载相应制度与表单，不套用中安标准。
+3. 本仓库的中安规则为用户授权的模拟资料结构化参考；现实报销必须核对原件及适用性。原件不可读取时说明，可依据已核对的结构化参考完成凭证核算、按已确认默认配置生成草稿及有条件的政策提示，不得宣称完成原件核验或最终合规审核；对用户明确指定的模拟任务可直接按该模拟制度执行并标记。不得将项目预算、其他公司规定或历史经验当正式政策。
 
 ## 2. 出差前
 核对任务、起止日、行程、项目、费用归属部门、职级、已安排食宿、审批和备用金需求。按实际表单生成事由及填写内容；对超标、缺审批、特殊交通提醒，保留凭证。不要自动提交。
@@ -29,4 +29,4 @@ metadata:
 仅当工具支持且获授权时填写/保存草稿；正式提交需明确授权。若无法操作飞书，直接提供填写值，不声称已操作。
 
 ## 5. 验收
-核对公司与制度版本、职级、日期、金额逐项加总、重复发票、退款、个人支付、凭证及项目、审批、期限、例外与遗漏。未确认规则标“待综合管理部确认”。新政策按正式制度/已确认/待确认/存在冲突记录来源、日期、人员、适用范围；推荐操作单独标注。只在授权范围更新真源。参见 [模拟回归用例](references/regression.md)；真实回归必须实际读取原始票据并渲染输出，不能仅凭预期数字宣称通过。
+核对公司与制度版本、职级、日期、金额逐项加总、重复发票、退款、个人支付、凭证及项目、审批、期限、例外与遗漏。未确认规则标“待综合管理部确认”。新政策按正式制度/已确认/待确认/存在冲突记录来源、日期、人员、适用范围；推荐操作单独标注。只在授权范围更新真源。参见 [模拟回归用例](references/regression.md) 和 [验收表单样例](assets/reimbursement-sample.html)；真实回归必须实际读取原始票据并渲染输出，不能仅凭预期数字宣称通过。

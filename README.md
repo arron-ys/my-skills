@@ -25,6 +25,12 @@
 
 例如：“使用 Skill work-0001 帮我处理差旅报销”。AI 必须读取 main 最新 agents.yaml，解析 ID 或 aliases，读取相应 SKILL.md 和强制参考资料后执行。没有权限或未成功读取时须说明。仓库存在技能不代表任何客户端已自动安装。采用 [Agent Skills](https://agentskills.io/specification) 结构，agents.yaml 是自定义索引，不是客户端安装协议。
 
+### 自然语言触发与个人全局调用约定
+
+在支持读取 GitHub 的 AI 客户端中可配置：用户提出任务时，实际读取 arron-ys/my-skills 的 main/agents.yaml，按完整编号、旧别名、技能名称或 tags 匹配，明确匹配时主动加载 SKILL.md 及其强制参考；不得用历史摘要冒充加载。领域编号使用 product-0001、work-0001 等；旧编号 0001 保留兼容。
+
+例如“帮我处理差旅报销”应匹配 work-0001；中安相关公司需先核对法人、制度及现有默认配置。此处是仓库中的调用约定，不代表已写入任何客户端的全局设置，也不保证未配置的独立新会话自动发现仓库。
+
 ## 编号与维护
 
 领域前缀＋四位独立流水号，完整 ID 全库唯一，分配后永久保留。英文 name 与目录 slug 一致，ID 与名称分离；迁移领域不改 ID。旧编号 0001 为 product-0001 的永久 alias；旧目录 skills/product-development/0001-special-issue-document/ 已迁移至 skills/product-development/special-issue-document/。本次 schema v2 迁移保留原业务正文，更新身份元数据。README、注册表、技能正文保持一致。
