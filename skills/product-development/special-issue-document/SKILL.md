@@ -1,10 +1,10 @@
 ---
-name: 0001-special-issue-document
+name: special-issue-document
 description: 编写、重写及维护产品或技术专项问题文档。适用于产品缺陷、技术能力不足、系统故障、质量优化和跨阶段问题调查；从真实业务问题出发，清晰呈现问题定位、初步解决思路、能力验证和最终决定，采用简洁的业务语言及高质量示意图。用户要求编写或优化专项问题文档时使用。
 metadata:
-  id: "0001"
+  id: "product-0001"
   title: 专项问题文档编写
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # 专项问题文档编写规范

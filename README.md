@@ -1,44 +1,34 @@
 # My Skills｜个人技能库
 
-Personal reusable skills and AI collaboration workflows.
-
-统一管理可跨项目、跨 AI 工具复用的工作方法。GitHub main 是唯一正式真源；本地克隆及各客户端安装目录是使用副本。
+统一管理跨项目、跨 AI 工具可复用的工作方法。GitHub main 是唯一正式技能真源；客户端安装版和本地克隆是使用副本。
 
 ## 技能目录
 
-| 全局编号 | 技能名称 | 领域 | 状态 |
+| 技能编号 | 技能名称 | 领域 | 状态 |
 | --- | --- | --- | --- |
-| 0001 | [专项问题文档编写](skills/product-development/0001-special-issue-document/SKILL.md) | 产品研发 | 启用 |
+| product-0001 | [专项问题文档编写](skills/product-development/special-issue-document/SKILL.md) | 产品研发 | 启用 |
+| work-0001 | [企业差旅报销](skills/work-administration/business-travel-reimbursement/SKILL.md) | 工作行政 | 启用 |
 
-机器可读索引：[agents.yaml](agents.yaml)。技能库管理规则：[AGENTS.md](AGENTS.md)。
+机器可读索引：[agents.yaml](agents.yaml)。管理规则：[AGENTS.md](AGENTS.md)。
 
 ## 领域分类
 
-| 领域 | 目录 |
-| --- | --- |
-| 产品研发 | [product-development](skills/product-development/) |
-| 视频制作 | [video-production](skills/video-production/) |
-| 图片创作 | [image-creation](skills/image-creation/) |
-| 子女教育 | [child-education](skills/child-education/) |
+| 领域 | 目录 | 编号前缀 |
+| --- | --- | --- |
+| 产品研发 | [product-development](skills/product-development/) | product |
+| 工作行政 | [work-administration](skills/work-administration/) | work |
+| 视频制作 | [video-production](skills/video-production/) | video |
+| 图片创作 | [image-creation](skills/image-creation/) | image |
+| 子女教育 | [child-education](skills/child-education/) | education |
 
-采用“领域 → Skill”两级结构，领域内部通过标签进一步分类。空领域仅保留占位文件，不代表存在可调用技能。
+## 调用
 
-## 如何使用
-
-直接向支持读取 GitHub 文件的 AI 提出：
-
-> 读取 GitHub 仓库 arron-ys/my-skills 的 agents.yaml，定位 Skill 0001，实际读取 main 上对应的 SKILL.md，并按照它完成本次专项问题文档。
-
-已建立技能库调用约定的 AI，可以进一步简化为“使用 Skill 0001”。
-
-AI 应先确认可读取最新真源，再结合任务及项目规则执行。加载失败应明确说明，不凭记忆冒充加载成功。
-
-各技能采用 [Agent Skills](https://agentskills.io/specification) 的 SKILL.md 组织方式。agents.yaml 是本仓库自定义注册表，不是客户端自动安装协议。普通 Chat 可按需读取；Cursor、Codex、Claude Code 等需按各自支持的方式安装或引用。仓库中存在技能不代表客户端已自动安装。
+例如：“使用 Skill work-0001 帮我处理差旅报销”。AI 必须读取 main 最新 agents.yaml，解析 ID 或 aliases，读取相应 SKILL.md 和强制参考资料后执行。没有权限或未成功读取时须说明。仓库存在技能不代表任何客户端已自动安装。采用 [Agent Skills](https://agentskills.io/specification) 结构，agents.yaml 是自定义索引，不是客户端安装协议。
 
 ## 编号与维护
 
-四位全局编号从 0001 递增，不因领域、名称、版本改变而变更。废弃技能保留编号，不重新分配。
+领域前缀＋四位独立流水号，完整 ID 全库唯一，分配后永久保留。英文 name 与目录 slug 一致，ID 与名称分离；迁移领域不改 ID。旧编号 0001 为 product-0001 的永久 alias；旧目录 skills/product-development/0001-special-issue-document/ 已迁移至 skills/product-development/special-issue-document/。本次 schema v2 迁移保留原业务正文，更新身份元数据。README、注册表、技能正文保持一致。
 
-新增、修改、移动及归档技能应遵守 AGENTS.md，保持注册表、目录和技能头部信息一致。README 的目录是供人阅读的索引，agents.yaml 是编号和路径的权威注册表；具体工作规则与版本以各 SKILL.md 为准。
+## 资料安全
 
-本仓库当前公开。只存放可公开的通用方法，不提交个人隐私、凭据、公司内部资料、客户数据或未获授权的项目内容。
+仓库可见性以 GitHub 实际状态为准；公开时仅存获准公开的内容及明确标注的模拟资料，私有化也不能替代内部资料授权。真实票据、签名、账户、凭据及未经授权内部资料不提交。差旅技能附带模拟政策参考；真实任务必须确认报销主体及适用正式制度，不能把模拟制度冒充现实。原始文件与真实业务证据按权限从项目资料读取。

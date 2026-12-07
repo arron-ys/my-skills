@@ -1,28 +1,43 @@
-# My Skills 全局注册表（自定义索引，非客户端安装配置）
-schema_version: 1
+# 自定义技能索引（非客户端安装配置）
+schema_version: 2
 
 registry:
   name: my-skills
-  next_skill_id: "0002"
 
 domains:
   - id: product-development
     name: 产品研发
+    prefix: product
+    next_skill_number: "0002"
+  - id: work-administration
+    name: 工作行政
+    prefix: work
+    next_skill_number: "0002"
   - id: video-production
     name: 视频制作
+    prefix: video
+    next_skill_number: "0001"
   - id: image-creation
     name: 图片创作
+    prefix: image
+    next_skill_number: "0001"
   - id: child-education
     name: 子女教育
+    prefix: education
+    next_skill_number: "0001"
 
 skills:
-  - id: "0001"
+  - id: product-0001
+    aliases: ["0001"]
     name: 专项问题文档编写
     domain: product-development
-    path: skills/product-development/0001-special-issue-document/SKILL.md
+    path: skills/product-development/special-issue-document/SKILL.md
     status: active
-    tags:
-      - 文档编写
-      - 问题分析
-      - 产品研发
-      - 可视化
+    tags: [文档编写, 问题分析, 产品研发, 可视化]
+  - id: work-0001
+    aliases: []
+    name: 企业差旅报销
+    domain: work-administration
+    path: skills/work-administration/business-travel-reimbursement/SKILL.md
+    status: active
+    tags: [差旅报销, 出差报销, 差旅补助, 飞书审批, 费用核算, PDF]
