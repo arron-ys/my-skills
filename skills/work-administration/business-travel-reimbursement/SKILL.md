@@ -4,14 +4,14 @@ description: 企业因公出差、差旅申请、差旅费用报销、餐补核�
 metadata:
   id: "work-0001"
   title: 企业差旅报销
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # 企业差旅报销
 
 ## 1. 触发和资料加载
 1. 读取 [公司识别](references/company-routing.md)，核对实际报销主体。公司简称含“中安”（中安智擎或中安睿智）均可触发本技能，但不是同一法人或制度自动通用。上下文已明确不重复问。
-2. 强制加载对应正式制度原件、[中安规则参考](references/zhong-an/reimbursement-rules.md)、[公司配置](references/zhong-an/company-profile.md)、[已确认及待确认事项](references/zhong-an/confirmed-rules.md)；填写表单还需 [飞书指南](references/zhong-an/feishu-form-guide.md) 和 [空白模板](assets/reimbursement-form-template.md)。非中安公司加载相应制度与表单，不套用中安标准。
+2. 强制加载对应正式制度原件、[中安规则参考](references/zhong-an/reimbursement-rules.md)、[公司配置](references/zhong-an/company-profile.md)、[已确认及待确认事项](references/zhong-an/confirmed-rules.md)；填写表单还需 [飞书指南](references/zhong-an/feishu-form-guide.md) 和 [空白模板](assets/reimbursement-form-template.md)及[打印布局](assets/reimbursement-form-template.html)。非中安公司加载相应制度与表单，不套用中安标准。
 3. 本仓库的中安规则为用户授权的模拟资料结构化参考；现实报销必须核对原件及适用性。原件不可读取时说明，允许完成凭证核算及草稿，但不得认定合规；模拟测试可按模拟规则执行并标记。不得将项目预算、其他公司规定或历史经验当正式政策。
 
 ## 2. 出差前
