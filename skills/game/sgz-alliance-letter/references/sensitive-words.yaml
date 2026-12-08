@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-08",
+  "notes": "仅用于正常文案误过滤检查；非官方完整敏感词表。不规避违规内容管理。专名保留，提示风险。",
+  "entries": [
+    {
+      "term": "日",
+      "status": "confirmed_user",
+      "scope": "信件/法令；当前用户反馈",
+      "source": "用户实测反馈，2026-12-08整理；非官方",
+      "match": "substring",
+      "action": "普通文案改用自然表达；专名不改",
+      "examples": {
+        "今日": "今天",
+        "明日": "明天",
+        "昨日": "昨天",
+        "每日": "每天",
+        "当日": "当天",
+        "即日起": "从现在开始",
+        "日常任务": "常规任务",
+        "日常发育": "平时发育",
+        "日常资源": "平时资源",
+        "每日限购": "每天限购",
+        "截止日期": "截止时间",
+        "周日": "周天",
+        "赛季结束之日": "赛季结束时",
+        "12月8日": "12月8号"
+      }
+    },
+    {
+      "term": "q",
+      "status": "historical_unverified",
+      "scope": "历史玩家反馈，当前信件待核验",
+      "source": "https://www.taptap.cn/moment/15205982816698532",
+      "match": "ascii_word",
+      "action": "提示，不自动替换"
+    },
+    {
+      "term": "qun",
+      "status": "historical_unverified",
+      "scope": "同上",
+      "source": "https://www.taptap.cn/moment/15205982816698532",
+      "match": "ascii_word",
+      "action": "提示，不自动替换"
+    },
+    {
+      "term": "鲍三娘",
+      "status": "other_context_unverified",
+      "scope": "命名场景，信件待核验",
+      "source": "https://news.17173.com/content/02112026/004032083.shtml",
+      "match": "substring",
+      "action": "保留专名并提示"
+    }
+  ],
+  "content_policy": {
+    "source": "https://sgz.ejoy.com/huodong/detail-4111.html",
+    "avoid": [
+      "辱骂",
+      "虚假广告",
+      "欺诈",
+      "违规推广",
+      "刷屏"
+    ],
+    "action": "不生成违规内容，不提供规避方式；正常描述规则不等于命中具体屏蔽词"
+  }
+}

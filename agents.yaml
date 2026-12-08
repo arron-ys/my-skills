@@ -26,6 +26,11 @@ domains:
     prefix: education
     next_skill_number: "0001"
 
+  - id: game
+    name: 游戏
+    prefix: game
+    next_skill_number: "0002"
+
 skills:
   - id: product-0001
     aliases: ["0001"]
@@ -41,3 +46,11 @@ skills:
     path: skills/work-administration/business-travel-reimbursement/SKILL.md
     status: active
     tags: [差旅报销, 出差报销, 差旅补助, 飞书审批, 费用核算, PDF]
+
+  - id: game-0001
+    aliases: []
+    name: 三国志战略版同盟信件编写
+    domain: game
+    path: skills/game/sgz-alliance-letter/SKILL.md
+    status: active
+    tags: [三国志战略版, 同盟信件, 盟信, 法令, 攻城指挥, 攻略分享, 名单公示, 纯文本绘图]

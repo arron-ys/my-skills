@@ -8,6 +8,7 @@
 | --- | --- | --- | --- |
 | product-0001 | [专项问题文档编写](skills/product-development/special-issue-document/SKILL.md) | 产品研发 | 启用 |
 | work-0001 | [企业差旅报销](skills/work-administration/business-travel-reimbursement/SKILL.md) | 工作行政 | 启用 |
+| game-0001 | [三国志战略版同盟信件编写](skills/game/sgz-alliance-letter/SKILL.md) | 游戏 | 启用 |
 
 机器可读索引：[agents.yaml](agents.yaml)。管理规则：[AGENTS.md](AGENTS.md)。
 
@@ -20,6 +21,7 @@
 | 视频制作 | [video-production](skills/video-production/) | video |
 | 图片创作 | [image-creation](skills/image-creation/) | image |
 | 子女教育 | [child-education](skills/child-education/) | education |
+| 游戏 | [game](skills/game/) | game |
 
 ## 调用
 
