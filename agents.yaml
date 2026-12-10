@@ -12,7 +12,7 @@ domains:
   - id: work-administration
     name: 工作行政
     prefix: work
-    next_skill_number: "0002"
+    next_skill_number: "0003"
   - id: video-production
     name: 视频制作
     prefix: video
@@ -46,6 +46,13 @@ skills:
     path: skills/work-administration/business-travel-reimbursement/SKILL.md
     status: active
     tags: [差旅报销, 出差报销, 差旅补助, 飞书审批, 费用核算, PDF]
+  - id: work-0002
+    aliases: []
+    name: 正式文档表达审查
+    domain: work-administration
+    path: skills/work-administration/formal-document-language-review/SKILL.md
+    status: active
+    tags: [正式文档审查, 汇报口吻, 文档表达审查, 叙述视角, 写作说明残留, AI 味]
 
   - id: game-0001
     aliases: []
