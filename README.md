@@ -9,6 +9,8 @@
 | product-0001 | [专项问题文档编写](skills/product-development/special-issue-document/SKILL.md) | 产品研发 | 启用 |
 | work-0001 | [企业差旅报销](skills/work-administration/business-travel-reimbursement/SKILL.md) | 工作行政 | 启用 |
 | work-0002 | [正式文档表达审查](skills/work-administration/formal-document-language-review/SKILL.md) | 工作行政 | 启用 |
+| work-0003 | [产品算法周会个人工作汇报](skills/work-administration/product-algorithm-weekly-report/SKILL.md) | 工作行政 | 启用 |
+| work-0004 | [公司正式工作周报](skills/work-administration/formal-weekly-report/SKILL.md) | 工作行政 | 启用 |
 | game-0001 | [三国志战略版同盟信件编写](skills/game/sgz-alliance-letter/SKILL.md) | 游戏 | 启用 |
 
 机器可读索引：[agents.yaml](agents.yaml)。管理规则：[AGENTS.md](AGENTS.md)。
@@ -33,6 +35,12 @@
 在支持读取 GitHub 的 AI 客户端中可配置：用户提出任务时，实际读取 arron-ys/my-skills 的 main/agents.yaml，按完整编号、旧别名、技能名称或 tags 匹配，明确匹配时主动加载 SKILL.md 及其强制参考；不得用历史摘要冒充加载。领域编号使用 product-0001、work-0001 等；旧编号 0001 保留兼容。
 
 例如“帮我处理差旅报销”应匹配 work-0001；中安相关公司需先核对法人、制度及现有默认配置。此处是仓库中的调用约定，不代表已写入任何客户端的全局设置，也不保证未配置的独立新会话自动发现仓库。
+
+### 周报技能区分
+
+- 产品算法周会个人工作汇报（work-0003）：飞书周会表格，固定【本周完成】【下周计划】。
+- 公司正式工作周报（work-0004）：公司正式汇报，固定五栏。
+- 两者仅用于个人工作汇报，不用于会议纪要或人员待办；仅说“周报”且上下文无法区分时，确认所需格式。
 
 ## 编号与维护
 
