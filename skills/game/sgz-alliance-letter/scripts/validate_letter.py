@@ -103,6 +103,15 @@ def self_test():
     assert not validate("标题", "甲\n乙", "mail")["ok"]
     assert decode(r"#标题#\n&时间&")[0] == "标题\n时间"
     print("6 boundary checks PASS")
+    for channel in ("mail", "decree"):
+        for title, body in (("战功送上门了", "准备迎敌"), ("迎敌", "战功送上门了"), ("迎敌", "战功送&上&门了")):
+            result = validate(title, body, channel)
+            assert result["ok"] and any(w.startswith("上门: confirmed_user;") for w in result["warnings"]), result
+        result = validate("迎敌", "战功就在眼前", channel)
+        assert result["ok"] and not result["warnings"], result
+        result = validate("名单", "模拟上门甲", channel)
+        assert result["visible_text"] == "模拟上门甲" and any(w.startswith("上门: confirmed_user;") for w in result["warnings"]), result
+    print("10 sensitive-word regression checks PASS")
 
 def main():
     p = argparse.ArgumentParser()

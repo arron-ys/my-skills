@@ -4,7 +4,7 @@ description: 编写中国大陆正式服《三国志·战略版》的同盟信�
 metadata:
   id: game-0001
   title: 三国志战略版同盟信件编写
-  version: 1.0.2
+  version: 1.0.3
 ---
 # 三国志战略版同盟信件编写
 
