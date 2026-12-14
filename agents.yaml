@@ -45,7 +45,7 @@ skills:
     domain: work-administration
     path: skills/work-administration/business-travel-reimbursement/SKILL.md
     status: active
-    tags: [差旅报销, 出差报销, 差旅补助, 飞书审批, 费用核算, PDF]
+    tags: [差旅报销, 出差报销, 差旅补助, 出差申请, 研发出差事由, 研发项目归属, 飞书审批, 费用核算, PDF]
   - id: work-0002
     aliases: []
     name: 正式文档表达审查
