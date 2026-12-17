@@ -7,6 +7,9 @@ import sys
 from pathlib import Path
 
 COLORS = "#&$@"
+# 2026-12-17 live client display failure for the pair. Block either
+# character conservatively; their individual behavior is not established.
+INCOMPATIBLE_CHARS = "〔〕"
 LEX = Path(__file__).resolve().parents[1] / "references" / "sensitive-words.yaml"
 
 def units(s):
@@ -44,6 +47,14 @@ def validate(title, body, channel, lex=None):
     lex = lex if lex is not None else json.loads(LEX.read_text(encoding="utf-8"))
     visible, spans, errors = decode(body)
     warnings = []
+    # Separate game display compatibility from sensitive-word warnings.
+    for field, value in (("title", title), ("body", body)):
+        for c in INCOMPATIBLE_CHARS:
+            if c in value:
+                errors.append(
+                    f"{field}: incompatible game character {c!r} U+{ord(c):04X}; "
+                    "use ordinary labels and spaces, do not silently alter names"
+                )
     if not title.strip() or units(title) > 15:
         errors.append("title must have 1–15 characters")
     if any(c in title for c in COLORS + "\\\r\n"):
@@ -112,6 +123,43 @@ def self_test():
         result = validate("名单", "模拟上门甲", channel)
         assert result["visible_text"] == "模拟上门甲" and any(w.startswith("上门: confirmed_user;") for w in result["warnings"]), result
     print("10 sensitive-word regression checks PASS")
+
+    # 2026-12-17: anonymized compatibility regression, not a live client test.
+    old_diagram = r"　 $〔邻〕〔邻〕$\n$〔邻〕$#〔鼓〕#$〔邻〕$\n　 $〔邻〕〔邻〕$"
+    fixed_diagram = r"　$邻　邻$\n$邻$　#鼓#　$邻$\n　$邻　邻$"
+    expected = "　邻　邻\n邻　鼓　邻\n　邻　邻"
+    count = 0
+    for channel in ("mail", "decree"):
+        result = validate("示例图解", old_diagram, channel)
+        assert not result["ok"] and all(
+            any(f"U+{ord(c):04X}" in e for e in result["errors"])
+            for c in INCOMPATIBLE_CHARS
+        ), result
+        assert not result["warnings"], result  # not a sensitive-word event
+        count += 1
+        for c in INCOMPATIBLE_CHARS:
+            for title, body, field in (
+                ("示例" + c, "正文", "title"),
+                ("示例", "$邻" + c + "$", "body"),
+            ):
+                result = validate(title, body, channel)
+                assert not result["ok"] and any(
+                    e.startswith(field + ": incompatible game character")
+                    and f"U+{ord(c):04X}" in e for e in result["errors"]
+                ), result
+                count += 1
+        result = validate("示例图解", fixed_diagram, channel)
+        assert result["ok"] and not result["warnings"], result
+        assert result["visible_text"] == expected, result
+        assert [span for span in result["spans"] if span[0]] == [
+            ("$", "邻　邻"), ("$", "邻"), ("#", "鼓"),
+            ("$", "邻"), ("$", "邻　邻")
+        ], result
+        count += 1
+        result = validate("示例图解", r"#【集结提醒】#\n示例城(100,200)", channel)
+        assert result["ok"] and not result["warnings"], result
+        count += 1
+    print(f"{count} character-compatibility regression checks PASS (static only)")
 
 def main():
     p = argparse.ArgumentParser()
