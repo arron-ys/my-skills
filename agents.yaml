@@ -12,7 +12,7 @@ domains:
   - id: work-administration
     name: 工作行政
     prefix: work
-    next_skill_number: "0005"
+    next_skill_number: "0006"
   - id: video-production
     name: 视频制作
     prefix: video
@@ -68,6 +68,14 @@ skills:
     path: skills/work-administration/formal-weekly-report/SKILL.md
     status: active
     tags: [公司正式工作周报, 一般性周报, 正式周报, 飞书正式工作汇报]
+
+  - id: work-0005
+    aliases: []
+    name: 企业对外付款申请
+    domain: work-administration
+    path: skills/work-administration/external-payment-application/SKILL.md
+    status: active
+    tags: [对外付款, 付款申请, 专家咨询费, 技术服务费, 采购申请, 发票, 飞书审批, 会议纪要, 会议签到表, 付款材料]
 
   - id: game-0001
     aliases: []

@@ -11,6 +11,7 @@
 | work-0002 | [正式文档表达审查](skills/work-administration/formal-document-language-review/SKILL.md) | 工作行政 | 启用 |
 | work-0003 | [产品算法周会个人工作汇报](skills/work-administration/product-algorithm-weekly-report/SKILL.md) | 工作行政 | 启用 |
 | work-0004 | [公司正式工作周报](skills/work-administration/formal-weekly-report/SKILL.md) | 工作行政 | 启用 |
+| work-0005 | [企业对外付款申请](skills/work-administration/external-payment-application/SKILL.md) | 工作行政 | 启用 |
 | game-0001 | [三国志战略版同盟信件编写](skills/game/sgz-alliance-letter/SKILL.md) | 游戏 | 启用 |
 
 机器可读索引：[agents.yaml](agents.yaml)。管理规则：[AGENTS.md](AGENTS.md)。
@@ -35,6 +36,11 @@
 在支持读取 GitHub 的 AI 客户端中可配置：用户提出任务时，实际读取 arron-ys/my-skills 的 main/agents.yaml，按完整编号、旧别名、技能名称或 tags 匹配，明确匹配时主动加载 SKILL.md 及其强制参考；不得用历史摘要冒充加载。领域编号使用 product-0001、work-0001 等；旧编号 0001 保留兼容。
 
 例如“帮我处理差旅报销”应匹配 work-0001；中安相关公司需先核对法人、制度及现有默认配置。此处是仓库中的调用约定，不代表已写入任何客户端的全局设置，也不保证未配置的独立新会话自动发现仓库。
+
+### 财务审批技能区分
+
+- 企业差旅报销（work-0001）：出差申请、交通住宿及差旅费用报销。
+- 企业对外付款申请（work-0005）：公司对外支付、专家咨询费、付款申请字段和凭证、会议纪要与签到表自动整理；员工已经垫付的费用按实际报销模块分流。正式申请与公司模板须读取私有原件；仓库空白模板为脱敏模拟资源。
 
 ### 周报技能区分
 
