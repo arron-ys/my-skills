@@ -12,6 +12,7 @@
 | work-0003 | [产品算法周会个人工作汇报](skills/work-administration/product-algorithm-weekly-report/SKILL.md) | 工作行政 | 启用 |
 | work-0004 | [公司正式工作周报](skills/work-administration/formal-weekly-report/SKILL.md) | 工作行政 | 启用 |
 | work-0005 | [企业对外付款申请](skills/work-administration/external-payment-application/SKILL.md) | 工作行政 | 启用 |
+| work-0006 | [企业其他费用报销](skills/work-administration/other-expense-reimbursement/SKILL.md) | 工作行政 | 启用 |
 | game-0001 | [三国志战略版同盟信件编写](skills/game/sgz-alliance-letter/SKILL.md) | 游戏 | 启用 |
 
 机器可读索引：[agents.yaml](agents.yaml)。管理规则：[AGENTS.md](AGENTS.md)。
@@ -40,7 +41,9 @@
 ### 财务审批技能区分
 
 - 企业差旅报销（work-0001）：出差申请、交通住宿及差旅费用报销。
-- 企业对外付款申请（work-0005）：公司对外支付、专家咨询费、付款申请字段和凭证、会议纪要与签到表自动整理；员工已经垫付的费用按实际报销模块分流。正式申请与公司模板须读取私有原件；仓库空白模板为脱敏模拟资源。
+- 企业对外付款申请（work-0005）：公司对外支付、专家咨询费、付款申请字段和凭证、会议纪要与签到表自动整理；员工已经垫付的非差旅费用按实际适用模块分流至 work-0006 或其他专门流程。正式申请与公司模板须读取私有原件；仓库空白模板为脱敏模拟资源。
+
+- 企业其他费用报销（work-0006）：员工已垫付且适用其他费用报销模块的非差旅费用，包含AI中转站专项的采购单号和链接、支付凭证与发票配对、额度及历史报销检查。公司直付或差旅业务另用相应技能；实际业务配置从授权私有资料读取。
 
 ### 周报技能区分
 

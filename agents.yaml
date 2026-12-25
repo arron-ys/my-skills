@@ -12,7 +12,7 @@ domains:
   - id: work-administration
     name: 工作行政
     prefix: work
-    next_skill_number: "0006"
+    next_skill_number: "0007"
   - id: video-production
     name: 视频制作
     prefix: video
@@ -76,6 +76,14 @@ skills:
     path: skills/work-administration/external-payment-application/SKILL.md
     status: active
     tags: [对外付款, 付款申请, 专家咨询费, 技术服务费, 采购申请, 发票, 飞书审批, 会议纪要, 会议签到表, 付款材料]
+
+  - id: work-0006
+    aliases: []
+    name: 企业其他费用报销
+    domain: work-administration
+    path: skills/work-administration/other-expense-reimbursement/SKILL.md
+    status: active
+    tags: [其他费用报销, 员工个人报销, 个人垫付, 中转站报销, PackyCode, AI服务费, 充值报销, 采购单号, 采购单链接, 支付凭证, 预算校验]
 
   - id: game-0001
     aliases: []
