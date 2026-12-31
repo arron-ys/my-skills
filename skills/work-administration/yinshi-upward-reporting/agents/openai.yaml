@@ -1,0 +1,4 @@
+interface:
+  display_name: "向上汇报（殷实风格）"
+  short_description: "从领导关心的问题讲起，用大白话交代进展、判断和需要的支持"
+  default_prompt: "请用 $yinshi-upward-reporting，按我的习惯把这件事整理成一段能直接发给领导的汇报。"

@@ -12,7 +12,7 @@ domains:
   - id: work-administration
     name: 工作行政
     prefix: work
-    next_skill_number: "0007"
+    next_skill_number: "0008"
   - id: video-production
     name: 视频制作
     prefix: video
@@ -84,6 +84,14 @@ skills:
     path: skills/work-administration/other-expense-reimbursement/SKILL.md
     status: active
     tags: [其他费用报销, 员工个人报销, 个人垫付, 中转站报销, PackyCode, AI服务费, 充值报销, 采购单号, 采购单链接, 支付凭证, 预算校验]
+
+  - id: work-0007
+    aliases: []
+    name: 向上汇报（殷实风格）
+    domain: work-administration
+    path: skills/work-administration/yinshi-upward-reporting/SKILL.md
+    status: active
+    tags: [向上汇报, 殷实汇报, 殷实风格, 我要汇报, 给领导汇报, 领导汇报, 老板汇报, 项目汇报, 工作汇报, 进度汇报, 阶段性汇报, 专项汇报, 成果汇报, 问题汇报, 风险汇报, 方案汇报, 向上管理, 工作请示]
 
   - id: game-0001
     aliases: []

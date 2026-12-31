@@ -13,6 +13,7 @@
 | work-0004 | [公司正式工作周报](skills/work-administration/formal-weekly-report/SKILL.md) | 工作行政 | 启用 |
 | work-0005 | [企业对外付款申请](skills/work-administration/external-payment-application/SKILL.md) | 工作行政 | 启用 |
 | work-0006 | [企业其他费用报销](skills/work-administration/other-expense-reimbursement/SKILL.md) | 工作行政 | 启用 |
+| work-0007 | [向上汇报（殷实风格）](skills/work-administration/yinshi-upward-reporting/SKILL.md) | 工作行政 | 启用 |
 | game-0001 | [三国志战略版同盟信件编写](skills/game/sgz-alliance-letter/SKILL.md) | 游戏 | 启用 |
 
 机器可读索引：[agents.yaml](agents.yaml)。管理规则：[AGENTS.md](AGENTS.md)。
@@ -45,11 +46,13 @@
 
 - 企业其他费用报销（work-0006）：员工已垫付且适用其他费用报销模块的非差旅费用，包含AI中转站专项的采购单号和链接、支付凭证与发票配对、额度及历史报销检查。公司直付或差旅业务另用相应技能；实际业务配置从授权私有资料读取。
 
-### 周报技能区分
+### 汇报技能怎么选
 
-- 产品算法周会个人工作汇报（work-0003）：飞书周会表格，固定【本周完成】【下周计划】。
-- 公司正式工作周报（work-0004）：公司正式汇报，固定五栏。
-- 两者仅用于个人工作汇报，不用于会议纪要或人员待办；仅说“周报”且上下文无法区分时，确认所需格式。
+- 向上汇报（殷实风格，work-0007）适合“我要汇报”“给领导汇报”“用殷实汇报这个 Skill”。围绕领导关心的事讲进展、风险、判断或需要的支持，按目的组织内容。“给老板讲讲这周的项目进展”也用它。
+- 产品算法周会个人工作汇报（work-0003）用于飞书周会表格，固定【本周完成】【下周计划】两栏。
+- 公司正式工作周报（work-0004）用于公司正式周报，固定五栏。
+
+指定表格时保留相应栏目。只说“周报”且上下文无法区分时，先问用途。会议纪要和人员待办另行处理。
 
 ## 编号与维护
 
